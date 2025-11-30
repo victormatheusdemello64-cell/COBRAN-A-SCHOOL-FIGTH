@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard - Cobrança Academia</title>
+
+    <!-- estilos -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <!-- usei a imagem que você enviou (local) -->
+                <img src="/mnt/data/8b9fd5c0-9b05-4797-ba84-82de9ced8bd1.png" alt="logo" class="logo">
+                <span>School Fight</span>
+            </div>
+
+            <nav class="nav">
+                <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">Dashboard</button>
+                <button class="nav-item" data-page="alunos" onclick="showPage('alunos')">Alunos</button>
+                <button class="nav-item" data-page="cobrancas" onclick="showPage('cobrancas')">Cobranças</button>
+                <button class="nav-item" data-page="config" onclick="showPage('config')">Configurações</button>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <!-- DASHBOARD -->
+            <section class="page" id="dashboard">
+                <header class="page-header">
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">Visão geral</p>
+                </header>
+
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-title">Total de Alunos</div>
+                        <div class="card-value" id="total-alunos">0</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Pendentes</div>
+                        <div class="card-value" id="total-pendentes">0</div>
+                    </div>
+
+                    <div class="card highlight">
+                        <div class="card-title">Valor a Receber</div>
+                        <div class="card-value big" id="valor-receber">R$ 0,00</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ALUNOS -->
+            <section class="page hidden" id="alunos">
+                <header class="page-header">
+                    <h1>Alunos</h1>
+                    <div class="actions">
+                        <input id="search" placeholder="Buscar por nome ou telefone" />
+                        <button id="btn-novo" class="btn primary" onclick="showPage('cadastrar')">+ Novo</button>
+                    </div>
+                </header>
+
+                <div class="panel">
+                    <h3>Alunos Cadastrados (<span id="count-alunos">0</span>)</h3>
+                    <div class="table-wrap">
+                        <table class="table" id="alunos-table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Telefone</th>
+                                    <th>Vencimento</th>
+                                    <th>Valor</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaAlunos"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CADASTRAR -->
+            <section class="page hidden" id="cadastrar">
+                <header class="page-header">
+                    <h1>Novo Aluno</h1>
+                </header>
+
+                <div class="panel">
+                    <form id="formCadastro" class="form">
+                        <label>Nome<input id="nome" required /></label>
+                        <label>Telefone<input id="telefone" required /></label>
+                        <label>Vencimento<input id="vencimento" type="date" required /></label>
+                        <label>Valor (R$)<input id="valor" type="number" step="0.01" required /></label>
+                        <div style="margin-top:12px">
+                            <button type="submit" class="btn primary">Cadastrar</button>
+                            <button type="button" class="btn" onclick="showPage('alunos')">Voltar</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- COBRANÇAS -->
+            <section class="page hidden" id="cobrancas">
+                <header class="page-header">
+                    <h1>Cobranças</h1>
+                    <p class="subtitle">Vencidos / Vencendo hoje</p>
+                </header>
+
+                <div class="panel">
+                    <h3>Vencidos</h3>
+                    <div id="listaVencidos" class="panel-body">Nenhum vencido</div>
+
+                    <h3 style="margin-top:16px">Vencendo Hoje</h3>
+                    <div id="listaHoje" class="panel-body">Nenhum vencendo hoje</div>
+                </div>
+            </section>
+
+            <!-- CONFIG -->
+            <section class="page hidden" id="config">
+                <header class="page-header">
+                    <h1>Configurações</h1>
+                </header>
+
+                <div class="panel">
+                    <label>Base URL da API:
+                        <input id="config-baseurl" value="http://localhost:3333" />
+                    </label>
+                    <p class="muted">Se tiver sua API rodando, defina aqui. Caso contrário, será usado localStorage.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-backdrop" onclick="closeEditModal()"></div>
+        <div class="modal-content">
+            <h3>Editar Aluno</h3>
+            <form id="formEditar">
+                <input type="hidden" id="editId" />
+                <label>Nome<input id="editNome" required /></label>
+                <label>Telefone<input id="editTelefone" required /></label>
+                <label>Vencimento<input id="editVencimento" type="date" required /></label>
+                <label>Valor<input id="editValor" type="number" step="0.01" required /></label>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeEditModal()">Cancelar</button>
+                    <button type="submit" class="primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
